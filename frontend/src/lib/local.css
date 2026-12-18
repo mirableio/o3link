@@ -1,0 +1,1075 @@
+a {
+  color: var(--green);
+}
+.setup {
+  max-width: 740px;
+  margin: 5vh auto;
+  padding: 25px;
+  overflow: auto;
+  max-height: 90dvh;
+}
+.setup h2 {
+  margin: 24px 0 12px;
+}
+.setup p,
+.empty p {
+  line-height: 1.6;
+  color: #52635d;
+}
+.setup .box,
+.empty {
+  padding: 22px;
+  border: 1px solid #dae4e0;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.empty {
+  max-width: 500px;
+  margin: 8vh auto;
+  background: #f7fbfa;
+}
+.empty h2 {
+  margin: 0;
+}
+.setup form {
+  margin: 12px 0;
+}
+.warn {
+  color: #a34d1b;
+  padding: 10px;
+}
+.setup a.primary,
+.empty a.primary {
+  display: inline-flex;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #14735d;
+  color: white;
+  text-decoration: none;
+}
+.setup input,
+.popup input,
+.setup select,
+.popup select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #d6dfdb;
+  border-radius: 7px;
+  font: inherit;
+  margin: 4px 0;
+  min-width: 0;
+}
+.setup button {
+  white-space: nowrap;
+}
+.setup input[type='color'] {
+  width: 44px;
+  height: 38px;
+  flex: none;
+  padding: 3px;
+}
+.setup small {
+  display: block;
+}
+.spin {
+  animation: spin 1.5s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.popup {
+  position: fixed;
+  z-index: 300;
+  width: min(310px, 96vw);
+  max-height: 94dvh;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid #dce4df;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 6px 25px #14292024;
+}
+.popup.large {
+  width: min(430px, 96vw);
+}
+.popup hr {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.popup .choices {
+  max-height: 50vh;
+  overflow: auto;
+}
+.popup .choices button,
+.popup .choices a {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.popup .choices .chosen {
+  background: var(--pale);
+  color: var(--green);
+}
+.popup .cap {
+  margin: 15px 0 8px;
+}
+.foot small {
+  display: block;
+}
+.foot a {
+  margin-top: 12px;
+}
+.applied:empty {
+  display: none;
+}
+aside.drawer {
+  display: flex;
+  position: fixed;
+  top: var(--header-height);
+  bottom: 0;
+  z-index: 80;
+}
+.setup p a {
+  padding: 0;
+  text-decoration: underline;
+  display: inline;
+}
+.setup .box p {
+  margin: 15px 0;
+}
+.inlineTitle,
+.linkForm input {
+  font: inherit;
+  border-radius: 6px;
+  border: 1px solid #c7d9d2;
+  padding: 7px;
+  width: 100%;
+}
+.linkForm input {
+  margin-bottom: 6px;
+}
+.gapLine {
+  color: #647670;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin: 22px 0;
+}
+.gapLine:before,
+.gapLine:after {
+  content: '';
+  height: 1px;
+  background: #e1e9e6;
+  flex: 1;
+}
+.letter a {
+  display: inline;
+  color: #166597;
+  padding: 0;
+  text-decoration: underline;
+}
+.attachments {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 18px 0 4px 45px;
+  container: files / inline-size;
+}
+.attachments a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  gap: 10px;
+  padding: 9px 12px 9px 9px;
+  border: 1px solid #dce5e1;
+  background: #fbfcfc;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.attachments a:is(:hover, :focus-visible) {
+  border-color: #b6d4c9;
+  background: #f1f8f5;
+}
+.attachments .fileType {
+  display: grid;
+  place-items: center;
+  min-height: 24px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 650;
+  color: #475a64;
+  background: #eaf0f3;
+}
+.attachments :is([data-type='DOC'], [data-type='DOCX']) {
+  background: #e5efff;
+  color: #2859a0;
+}
+.attachments [data-type='PDF'] {
+  background: #fbe8e6;
+  color: #a03932;
+}
+.attachments :is([data-type='XLS'], [data-type='XLSX'], [data-type='CSV']) {
+  background: var(--pale);
+  color: var(--green);
+}
+.attachments a > svg {
+  color: var(--green);
+  width: 16px;
+}
+.attachments small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@container files (max-width: 430px) {
+  .attachments a {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+  .attachments .fileType,
+  .attachments a > svg {
+    grid-row: span 2;
+  }
+  .attachments small {
+    grid-area: 2 / 2;
+  }
+}
+.ghHeading {
+  padding: 18px 0;
+}
+.rail.visiblePanel {
+  display: block;
+  position: fixed;
+  top: 120px;
+  right: 10px;
+  bottom: 10px;
+  width: min(345px, 95vw);
+  padding: 16px;
+  z-index: 21;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 25px #14292024;
+  background: white;
+  border-radius: 14px;
+}
+.mapHead button {
+  padding: 4px;
+}
+.rail p {
+  font-size: 14px;
+}
+.rail .tiny {
+  overflow-wrap: anywhere;
+}
+.mhead time {
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--mut);
+}
+.mhead b {
+  min-width: 0;
+}
+.labelLater {
+  background: #e2f2ea;
+  color: var(--green);
+}
+.subjectTitle {
+  min-width: 0;
+}
+.ghHeading {
+  flex-wrap: wrap;
+}
+.ghHeading a {
+  color: var(--green);
+}
+.gh pre,
+.gh code {
+  white-space: pre-wrap;
+  background: #f3f6f5;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.gh pre {
+  padding: 12px;
+}
+.message .invite p {
+  line-height: 1.55;
+}
+.message .rich {
+  white-space: normal;
+  overflow: auto;
+}
+.message .readerText :is(div, p) + p,
+.message .readerText :is(p, div:has(p)) + div:has(> p:first-child) {
+  margin-block-start: 0.8em;
+}
+.rich table {
+  border-collapse: collapse;
+  max-width: 100%;
+  font-size: 0.94em;
+  margin: 12px 0;
+}
+.rich th,
+.rich td {
+  padding: 6px 10px;
+  text-align: start;
+  border: 1px solid #d9e1dd;
+  vertical-align: top;
+}
+.rich th {
+  background: #f2f6f4;
+}
+.rich pre {
+  white-space: pre-wrap;
+  padding: 10px;
+  background: #f5f7f6;
+}
+.rich :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+.rich :is(h1, h2, h3) {
+  font-size: 1.12em;
+  margin: 1em 0 0.45em;
+}
+.rich blockquote {
+  border-inline-start: 3px solid #d5dfdc;
+  margin-inline: 0;
+  padding-inline-start: 14px;
+}
+.searchProgress {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 9px 18px;
+  font-size: 13px;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.searchProgress button {
+  color: var(--green);
+  font-size: inherit;
+  padding: 4px 0;
+}
+.searchProgress button:hover {
+  text-decoration: underline;
+}
+.searchProgress .outline {
+  margin-left: auto;
+  padding-inline: 8px;
+}
+.maintenance {
+  margin-top: 12px;
+  color: var(--mut);
+  font-size: 14px;
+}
+.maintenance summary {
+  cursor: pointer;
+}
+
+article {
+  container: conversation / inline-size;
+  --inset: max(32px, (100% - 1280px)/2);
+  background: #f4f7f6;
+}
+#reader {
+  background: inherit;
+}
+#reader .page {
+  --card-inset: 16px;
+  max-width: none;
+  padding-inline: calc(var(--inset) + var(--card-inset)) var(--inset);
+}
+.bar.mailToolbar {
+  flex: none;
+  min-height: 0;
+  height: auto;
+  padding: 13px calc(var(--inset) + 10px);
+  gap: 3px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  font-size: 14px;
+  color: #485651;
+}
+.bar.mailToolbar button {
+  height: 34px;
+  min-width: 34px;
+  white-space: nowrap;
+  padding: 7px 8px;
+}
+.bar.mailToolbar .backButton {
+  margin-right: 0;
+  width: 34px;
+}
+.mailToolbar .pr0 {
+  color: inherit;
+}
+.mailToolbar .positionCount {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.titleLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px var(--inset) 0;
+  flex: none;
+}
+.titleLine .gmailLink {
+  margin-left: auto;
+  color: var(--green);
+  padding: 6px;
+}
+.subjectGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-height: 20dvh;
+  overflow: auto;
+}
+.subjectTitle {
+  text-align: left;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -0.35px;
+  font-weight: 600;
+  padding: 1px 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  gap: 0;
+}
+.subjectTitle svg {
+  opacity: 0;
+  width: 15px;
+  margin-left: 5px;
+}
+.subjectTitle:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
+.titleLine .inlineTitle {
+  font-size: 19px;
+  font-weight: 600;
+}
+article .originalLine {
+  background: inherit;
+  border: 0;
+  padding-top: 4px;
+  padding-bottom: 0;
+}
+.mailBadge {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #eef1ef;
+  color: #52605c;
+  font-size: 12px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.mailBadge.important {
+  background: #fff1cd;
+  color: #845500;
+}
+.mailBadge.custom {
+  background: #e2f3ed;
+  color: #13654e;
+}
+.thread .mhead .senderDetails {
+  min-width: 0;
+  padding: 4px;
+  margin-inline: -4px;
+  color: inherit;
+  gap: 5px;
+  text-align: left;
+}
+.senderAddress {
+  color: var(--mut);
+  font-size: 13px;
+  flex-shrink: 3;
+  min-width: 0;
+}
+.thread .mhead time {
+  font-size: 13px;
+}
+.thread .message .letter {
+  margin-left: 45px;
+}
+.thread {
+  padding-top: 16px;
+}
+.thread .ghHeading {
+  padding: 0 0 12px;
+}
+.rail .pad {
+  background: white;
+}
+.titleLine:not(:has(+ .originalLine)),
+article .originalLine {
+  padding-bottom: 8px;
+}
+article .subbar {
+  border-bottom: none;
+}
+.rail .context:first-child,
+.rail .context:first-child .assignment {
+  margin-top: 0;
+  padding-top: 0;
+}
+@container conversation (max-width: 1030px) {
+  .mailToolbar .actionName {
+    display: none;
+  }
+  .bar.mailToolbar,
+  .titleLine,
+  #reader .page,
+  .originalLine {
+    --inset: 16px;
+    --card-inset: 9px;
+  }
+}
+@container conversation (640px <= width <= 1030px) {
+  .mailToolbar .gmailAction {
+    display: inline;
+  }
+}
+@container conversation (max-width: 720px) {
+  .titleLine {
+    padding-block: 7px;
+  }
+  .subjectTitle {
+    font-size: 18px;
+  }
+  .thread .mhead {
+    gap: 5px;
+  }
+  .thread .mhead time {
+    font-size: 12px;
+  }
+  .attachments,
+  .thread .message .letter {
+    margin-left: 0;
+  }
+  .thread {
+    padding-top: 10px;
+  }
+  .thread .message {
+    padding-block: 11px 9px;
+  }
+}
+@container conversation (max-width: 540px) {
+  .mhead .senderAddress {
+    display: none;
+  }
+  .bar.mailToolbar {
+    padding-inline: 6px;
+    gap: 0;
+  }
+  .mailToolbar .positionCount,
+  .mailToolbar .sep {
+    display: none;
+  }
+  .bar.mailToolbar button {
+    padding: 5px;
+    min-width: 30px;
+  }
+  .thread .mhead time span {
+    display: block;
+    text-align: right;
+  }
+  .thread .mhead .avatar {
+    display: none;
+  }
+  .thread .mhead button {
+    padding: 2px;
+  }
+  .thread .mhead b {
+    flex: 1;
+  }
+}
+.actionToast {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  max-width: calc(100vw - 40px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1d342d;
+  color: white;
+  padding: 9px 12px 9px 18px;
+  border-radius: 9px;
+  box-shadow: 0 4px 16px #0002;
+}
+.actionToast button,
+.actionToast a {
+  color: #acedd7;
+  font-weight: 600;
+}
+.actionToast button:hover {
+  background: #ffffff18;
+}
+
+/* Shared navigation for the inbox and the conversation reader. */
+header.topbar {
+  background: #ececec;
+  color: #242424;
+  border-color: #d9d9d9;
+  gap: 0;
+  padding: 0 20px 0 16px;
+}
+.topbar .brand {
+  width: calc(var(--side) - 51px);
+  padding-left: 16px;
+  flex: none;
+}
+.topbar .brand img {
+  width: 24px;
+  height: 24px;
+}
+.topbar .breadcrumbs {
+  border-left: 1px solid #d1d1d1;
+  padding-left: 22px;
+  height: 28px;
+  gap: 3px;
+  min-width: 0;
+}
+.breadcrumbs button {
+  font-size: 16px;
+  min-width: 0;
+  gap: 8px;
+}
+.topbar .breadcrumbs button.addTrack {
+  color: #666;
+  font-size: 14px;
+  font-weight: 400;
+  gap: 4px;
+  white-space: nowrap;
+}
+.topbar .breadcrumbs button.addTrack:is(:hover, :focus-visible) {
+  color: var(--green);
+}
+.breadcrumbs > svg {
+  color: #808080;
+  width: 15px;
+}
+.topbar button:hover,
+.topbar a:hover {
+  background: #dedede;
+}
+.topbar .searchTrigger,
+.topbar .search {
+  background: #ffffffaa;
+  border: 1px solid #d1d1d1;
+  border-radius: 9px;
+  height: 36px;
+  color: #242424;
+  margin-right: 9px;
+}
+.topbar .searchTrigger kbd {
+  margin-left: 24px;
+}
+.topbar kbd {
+  background: none;
+  color: #585858;
+  border-color: #ccc;
+  font-size: 12px;
+}
+.topbar .search {
+  width: min(30vw, 450px);
+}
+.topbar .headerTools {
+  flex: none;
+}
+.topbar .headerTools > a {
+  color: inherit;
+}
+.topbar .profile {
+  padding: 2px;
+  margin-left: 4px;
+}
+.profile .avatar {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.profile img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.navigation {
+  padding: 0 14px 24px;
+  flex: none;
+  scrollbar-width: thin;
+}
+.navigation .cap {
+  height: 49px;
+  line-height: 49px;
+  margin: 0;
+  padding: 0 12px;
+  flex: none;
+}
+.navigation .trackHeading {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-right: 0;
+}
+.navigation .sideRow {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  margin: 1px 0;
+  flex: none;
+}
+.navigation .sideRow > button {
+  min-width: 0;
+  margin: 0;
+  min-height: 36px;
+  color: inherit;
+}
+.navigation .sideRow > button:last-child:not(.editTrack) {
+  padding-left: 3px;
+  flex: 1;
+  height: 40px;
+  font-size: 15px;
+}
+.navigation .sideRow:hover {
+  background: #e9efec;
+}
+.navigation .sideRow.active {
+  background: #dfeee8;
+  color: #125b49;
+}
+.navigation .active > button {
+  font-weight: 630;
+}
+.navigation .sideRow small {
+  font-size: 13px;
+}
+.navigation .sideRow small.zero {
+  color: #858b89;
+  font-weight: 400;
+  opacity: 1;
+}
+.navigation .sideRow .trackLink {
+  flex: 1;
+  padding-left: 16px;
+  gap: 15px;
+}
+.navigation .sideRow > button:hover {
+  background: transparent;
+}
+.navigation .sideRow :is(.iconButton, .editTrack):hover {
+  background: #0001;
+}
+.navigation .editTrack {
+  padding: 4px 8px;
+}
+@media (hover: hover) {
+  .navigation .sideRow:not(:hover, :focus-within) .editTrack {
+    opacity: 0;
+  }
+}
+.shade {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+  z-index: 79;
+  border-radius: 0;
+}
+button.shade,
+button.shade:hover {
+  background: #19262c45;
+}
+.navigation.drawer {
+  width: min(264px, 88vw);
+  box-shadow: 10px 0 35px #12232124;
+}
+.drawerActions {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 8px;
+}
+.navigation .foot {
+  padding: 24px 10px 0;
+  color: var(--mut);
+  font-size: 13px;
+}
+#middle {
+  container: mailpane / inline-size;
+}
+#middle .filters {
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+#middle .listBar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#middle .tabs {
+  height: 61px;
+  gap: 18px;
+  margin: 0;
+  min-width: 0;
+  scrollbar-width: none;
+}
+#middle .tabs button {
+  height: 100%;
+  font-size: 15px;
+  padding: 0 3px;
+}
+#middle .listBar .facets {
+  margin-left: auto;
+  border: none;
+  padding: 0;
+  gap: 2px;
+  flex: none;
+  flex-wrap: nowrap;
+}
+#middle .listBar .facets button {
+  background: none;
+  border: 0;
+  padding: 7px;
+  color: #48504d;
+  font-size: 14px;
+}
+#middle .listBar .facets button:is(:hover, .set) {
+  background: var(--pale);
+  color: var(--green);
+}
+#middle .listBar .facets .cut {
+  max-width: 94px;
+}
+#middle .applied {
+  padding-top: 8px;
+}
+@container mailpane (min-width:681px) {
+  #list .scan {
+    min-height: 56px;
+  }
+}
+@container mailpane (max-width:1050px) {
+  #middle .listBar .facets button:not(.set) span {
+    display: none;
+  }
+  #middle .tabs {
+    gap: 10px;
+  }
+  #middle .tabs button {
+    font-size: 14px;
+  }
+}
+@container mailpane (max-width:680px) {
+  #middle .filters {
+    padding-inline: 10px;
+  }
+  #middle .listBar {
+    display: block;
+  }
+  #middle .tabs {
+    height: 44px;
+  }
+  #middle .listBar .facets {
+    justify-content: end;
+    padding-block: 3px;
+  }
+  #middle .listBar .facets button:not(.set) span {
+    display: inline;
+  }
+}
+article .originalLine {
+  padding-right: var(--inset);
+}
+@container conversation (max-width:720px) {
+  .bar.mailToolbar {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 1060px) {
+  .topbar .brand {
+    width: auto;
+    padding: 0 16px 0 6px;
+  }
+  .topbar .breadcrumbs {
+    padding-left: 10px;
+  }
+  .topbar .searchTrigger kbd,
+  .topbar .paletteTrigger {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .topbar .brand,
+  .topbar .searchTrigger span,
+  .topbar .breadcrumbs:has(+ .headerTools .search) {
+    display: none;
+  }
+  .topbar .breadcrumbs {
+    border: none;
+    padding: 0;
+  }
+  .topbar .search {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .topbar.searching .headerTools {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (max-width: 680px) {
+  body {
+    --header-height: 48px;
+  }
+  header.topbar {
+    padding-inline: 6px 10px;
+  }
+  .topbar .headerTools > button:not(.searchTrigger, #attention),
+  .topbar .headerTools > a:not(.profile) {
+    display: none;
+  }
+  .topbar .searchTrigger {
+    border: none;
+    background: none;
+    margin: 0;
+  }
+  .topbar .breadcrumbs button {
+    font-size: 14px;
+    padding: 6px 4px;
+    gap: 5px;
+  }
+  .topbar .breadcrumbs {
+    gap: 0;
+  }
+  .topbar .profile .avatar {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Keep the sender column aligned. Reveal the flag only over its own control. */
+#list .scan .pr:has(img:not([hidden])) {
+  opacity: 1;
+  padding-inline: 0;
+}
+#list .scan .pr img {
+  border-radius: 3px;
+}
+#list .scan .pr img.contact {
+  border-radius: 50%;
+  object-fit: cover;
+}
+#list .scan .pr:is(:hover, :focus-visible) img,
+#list .scan .pr:has(img:not([hidden])):not(:hover, :focus-visible) svg {
+  display: none;
+}
+
+/* GitHub events share one timeline. Only authored content needs a card. */
+.thread .message.timeline {
+  position: relative;
+  margin: 0;
+  padding: 9px 0 9px 42px;
+  border: 0;
+  background: transparent;
+}
+.timeline:has(+ .timeline)::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 42px;
+  bottom: -6px;
+  width: 1px;
+  background: #cddad5;
+}
+.timeline .markerIcon {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: #e3ede9;
+  color: #516961;
+}
+.timeline .markerIcon.approved {
+  background: #d8f2e1;
+  color: #157845;
+}
+.timeline .markerIcon.merged {
+  background: #7744ae;
+  color: white;
+}
+.timeline .mhead {
+  min-height: 29px;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+}
+.timeline .activityLink {
+  color: #40514b;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.timeline .activityLink:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+.thread .timeline .letter.activityBody {
+  margin: 7px 0 0;
+  border-radius: 10px;
+  border: 1px solid #dce5e1;
+  background: white;
+  padding: 14px 17px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.thread .timeline .letter.activityBody.push {
+  margin-top: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.activityBody.push ul {
+  padding: 0;
+  list-style: none;
+}
+.activityBody :is(ul,ol,blockquote) {
+  margin-block: 6px 12px;
+}
+.activityBody :is(h1,h2,h3,h4) {
+  font-size: 15px;
+  margin: 14px 0 3px;
+}
+.activityBody hr {
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+.activityBody > :first-child {
+  margin-top: 0;
+}
+.activityBody > :last-child {
+  margin-bottom: 0;
+}
+.activityBody a:is([href*="/commit/"], [href*="/commits/"]) {
+  font: 13px ui-monospace, monospace;
+  background: #e8f0fa;
+  border-radius: 4px;
+  padding: 2px 5px;
+  text-decoration: none;
+}
+.activityBody a:hover {
+  text-decoration: underline;
+}

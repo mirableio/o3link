@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.env*
+*.sqlite*
+*.db*
+*.pem
+*secret*.json
+*credential*.json
+node_modules/
+.svelte-kit/
+build/
+.DS_Store
+*.log
+desktop.json

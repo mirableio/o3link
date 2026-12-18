@@ -1,0 +1,23 @@
+{
+  "name": "o3link",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "format": "prettier --write src"
+  },
+  "devDependencies": {
+    "@lucide/svelte": "latest",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "latest",
+    "prettier": "latest",
+    "prettier-plugin-svelte": "latest",
+    "svelte": "^5",
+    "svelte-check": "latest",
+    "typescript": "^6",
+    "vite": "latest"
+  }
+}
