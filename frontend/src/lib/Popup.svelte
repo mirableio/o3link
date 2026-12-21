@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { projectIcon } from './projectIcons'
+  import ProjectChoices from './ProjectChoices.svelte'
   import MessageHeaders from './MessageHeaders.svelte'
   import { onMount, untrack } from 'svelte'
   import {
@@ -235,17 +235,13 @@
   {#if kind === 'Message details' && message}
     <MessageHeaders {message} reserveClose={!popup.hover} />
   {:else if kind === 'Browse projects'}
-    <div class="choices">
-      {#each [{ id: '', name: 'All projects', slug: 'all', icon: data.settings.all_icon }, { id: 'unsorted', name: 'Unsorted', slug: 'unsorted', icon: data.settings.unsorted_icon }, ...data.projects] as p}
-        <button
-          class:chosen={(f.project || '') === p.id}
-          onclick={() => filter({ project: p.id, track: '', task: '' })}
-        >
-          {projectIcon(p)}
-          {p.name}
-        </button>
-      {/each}
-    </div>
+    <ProjectChoices
+      browse
+      projects={data.projects}
+      icons={data.settings}
+      current={f.project || ''}
+      choose={(id) => filter({ project: id, track: '', task: '' })}
+    />
   {:else if kind === 'Browse tracks'}
     <input placeholder="Find a track" bind:this={input} bind:value={term} />
     <div class="choices">
@@ -490,14 +486,12 @@
           </button>{/each}
       </div>
     {:else if kind === 'Project'}
-      <div class="choices">
-        {#each [...data.projects, { id: null, name: 'Unsorted', slug: 'unsorted', icon: data.settings.unsorted_icon }] as p}<button
-            onclick={() => change({ project_id: p.id })}
-          >
-            {projectIcon(p)}
-            {p.name}{#if p.id === r.project_id}<Check class="right" />{/if}
-          </button>{/each}
-      </div>
+      <ProjectChoices
+        projects={data.projects}
+        icons={data.settings}
+        current={r.project_id}
+        choose={(id) => change({ project_id: id === 'unsorted' ? null : id })}
+      />
     {:else if kind === 'Track'}
       <input placeholder="Find or create a track" bind:this={input} bind:value={term} />
       <div class="choices">

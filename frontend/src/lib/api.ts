@@ -1,4 +1,5 @@
 export type Project = {
+  category?: string
   slug: string
   id: string
   name: string

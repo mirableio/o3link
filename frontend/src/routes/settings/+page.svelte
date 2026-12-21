@@ -11,12 +11,39 @@
     file = $state<File>(),
     error = $state(''),
     connecting = $state(false)
-  let fresh = () => ({ slug: '', name: '', color: '#197662', icon: '📁', gmail_query: '', id: '' })
+  let fresh = () => ({
+    slug: '',
+    category: 'Work',
+    name: '',
+    color: '#197662',
+    icon: '📁',
+    gmail_query: '',
+    id: '',
+  })
   let added = $state(fresh())
   async function update() {
     status = await api<Status>('status')
   }
+  type Desktop = { installed: boolean; enabled: boolean }
+  let desktop = $state<Desktop>()
+  let checking = $state(false)
+  let desktopError = $state('')
+  async function desktopAccess(enable?: boolean) {
+    checking = true
+    desktopError = ''
+    try {
+      desktop =
+        enable === undefined
+          ? await api<Desktop>('whatsapp/desktop')
+          : await api<Desktop>('whatsapp/desktop?enabled=' + enable, {})
+    } catch (e) {
+      desktopError = (e as Error).message
+    } finally {
+      checking = false
+    }
+  }
   onMount(() => {
+    void desktopAccess()
     void update()
     api<Workspace>('conversations').then((x) => {
       projects = x.projects
@@ -379,6 +406,33 @@
       {#if denied}<small class="warn">Notifications are unavailable or blocked in this browser.</small>{/if}
     </div>
   {/if}
+  <h2 id="whatsapp">WhatsApp</h2>
+  <div class="box">
+    <div class="flex">
+      <b>Desktop names and media · o3chat</b>
+      <button
+        class="right outline"
+        disabled={checking || (!desktop?.installed && !desktop?.enabled)}
+        onclick={() => desktopAccess(!desktop?.enabled)}
+      >
+        {checking ? 'Checking…' : desktop?.enabled ? 'Disable' : 'Enable'}
+      </button>
+    </div>
+    <p>
+      Use contact names, photos, documents and voice notes already on this Mac. WhatsApp sync works
+      independently.
+    </p>
+    {#if desktop && !desktop.installed}
+      <small class="warn">Install o3chat.app in your Applications folder to use this feature.</small>
+    {:else}
+      <small>
+        In System Settings → Privacy &amp; Security → Files &amp; Folders, look for <b>o3chat</b>. Python
+        doesn’t need access.
+      </small>
+    {/if}
+    {#if desktopError}<p role="alert" class="warn">{desktopError}</p>{/if}
+    <a href="/whatsapp">Open WhatsApp</a>
+  </div>
   <h2>Projects</h2>
   <p>Each project has a name and Gmail query. Multiple matches stay Unsorted. Manual choices stick.</p>
   {#each [...projects, added] as p (p.id)}
@@ -397,6 +451,9 @@
       />
       <input type="color" aria-label="Project color" bind:value={p.color} />
       <input required placeholder="Project name" bind:value={p.name} />
+      <select aria-label="Project group" bind:value={p.category}>
+        <option>Work</option><option>Personal</option>
+      </select>
       <input placeholder="Gmail query" bind:value={p.gmail_query} />
       <button class="outline">
         {#if p.id}<Check />Save{:else}<Plus />Add{/if}

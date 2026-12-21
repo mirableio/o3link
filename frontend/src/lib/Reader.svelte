@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+  import PrivateNotes from './PrivateNotes.svelte'
   import { onMount, tick, untrack } from 'svelte'
   import { conversationLabels } from './labels'
   import Meeting from './Meeting.svelte'
@@ -181,11 +182,11 @@
     clearTimeout(timer)
     timer = setTimeout(queue, 450)
   }
-  let notesBox: HTMLTextAreaElement
+  let notesBox = $state<HTMLTextAreaElement>()
   export async function focusNotes() {
-    if (!notesBox.getClientRects().length) panel = true
+    if (!notesBox?.getClientRects().length) panel = true
     await tick()
-    notesBox.focus()
+    notesBox?.focus()
   }
   export async function rename() {
     editing = true
@@ -791,26 +792,7 @@
                 >
                   {i + 1} · {file.name}
                 </button>{/each}{/each}{/if}{/if}
-        <div class="pad">
-          <div class="flex">
-            <b><NotebookPen />Private notes</b><button
-              class="right mini"
-              disabled={noteStatus !== 'Retry save'}
-              onclick={queue}
-            >
-              {noteStatus}
-            </button>
-          </div>
-          <textarea
-            bind:this={notesBox}
-            rows="4"
-            value={notes}
-            placeholder="Add a note…"
-            oninput={(e) => draft(e.currentTarget.value)}
-            onblur={() => {
-              if (noteStatus === 'Editing') queue()
-            }}></textarea>
-        </div>
+        <PrivateNotes bind:notesBox {notes} {noteStatus} {draft} {queue} />
         {#each r.links as l, i}<div class="link flex">
             <a href={l.url} target="_blank" rel="noreferrer">{l.title || l.url} ↗</a><button
               class="right"

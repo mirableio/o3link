@@ -16,6 +16,7 @@ from . import auth, gmail, icons, mail_actions, photos, reader
 from . import conversations as cv
 from . import db as d
 from .slugs import unique_slug
+from .whatsapp import router as whatsapp_router
 
 
 def inbox_domains():
@@ -63,6 +64,7 @@ async def life(app):
 
 
 app = FastAPI(lifespan=life, docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(whatsapp_router)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
 
@@ -437,6 +439,21 @@ def settings(data: dict):
     gmail.touch()
 
 
+@app.post("/api/projects/order")
+def project_order(category: str, ids: list[str]):
+    if category not in ("Work", "Personal"):
+        raise HTTPException(422, "Invalid project group")
+    table = d.projects
+    with d.engine.begin() as c:
+        group = (table.c.category == category) & table.c.archived_at.is_(None)
+        current = set(c.scalars(select(table.c.id).where(group)))
+        if len(ids) != len(current) or set(ids) != current:
+            raise HTTPException(409, "Projects changed. Refresh before reordering.")
+        for position, key in enumerate(ids):
+            c.execute(table.update().where(group, table.c.id == key).values(position=position))
+    gmail.touch()
+
+
 @app.post("/api/{collection}")
 def organize(collection: str, data: dict):
     if collection not in ("projects", "tasks", "tracks"):
@@ -450,6 +467,15 @@ def organize(collection: str, data: dict):
             for k, v in data.items()
             if k in table.c and k not in ("created_at", "updated_at", "id", "slug")
         }
+        if collection == "projects" and vals.get("category", "Work") not in ("Work", "Personal"):
+            raise HTTPException(422, "Invalid project group")
+        if collection == "projects":
+            # Ordinary edits (including stale settings forms) must not reset order.
+            vals.pop("position", None)
+            category = vals.get("category", prior.get("category", "Work"))
+            if not key or category != prior["category"]:
+                last = c.scalar(select(func.max(table.c.position)).where(table.c.category == category))
+                vals["position"] = 0 if last is None else last + 1
         if collection == "tasks":
             if vals.get("url"):
                 check_url(vals["url"])
@@ -498,7 +524,9 @@ def frontend(path: str):
     root = d.ROOT / "frontend/build"
     dest = (root / path).resolve()
     if not dest.is_relative_to(root) or (
-        not dest.is_file() and path not in ("", "mail", "settings") and not path.startswith("mail/")
+        not dest.is_file()
+        and path not in ("", "mail", "settings", "whatsapp")
+        and not path.startswith(("mail/", "whatsapp/"))
     ):
         raise HTTPException(404)
     return FileResponse(dest if dest.is_file() else root / "index.html")

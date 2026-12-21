@@ -4,12 +4,17 @@ A local Gmail reader and personal workspace for macOS. FastAPI serves the Svelte
 
 ## Start
 
-Install uv and Bun. From this checkout run
+Install uv, Bun and tmux. From this checkout run
 
 ```sh
 make setup
 make start
 ```
+
+`make start` builds the frontend when needed, starts o3link in a detached tmux session and opens [Mail](http://127.0.0.1:8471/mail). You can close the terminal. Running it again reopens the same instance.
+
+- `make attach` shows the server logs. Press **Ctrl+B**, then **D** to detach.
+- `make stop` shuts down the server. After backend changes, run `make stop && make start`.
 
 Open [Settings](http://127.0.0.1:8471/settings). In a dedicated [Google Cloud project](https://console.cloud.google.com/projectcreate), enable the Gmail API, configure the OAuth audience and create a [Desktop app client](https://console.cloud.google.com/auth/clients). For External testing, add your Gmail account as a test user. [Testing refresh tokens](https://developers.google.com/identity/protocols/oauth2#expiration) can expire after seven days. Download the client JSON, choose it in Settings, and connect through the browser. Reconnect the same account if authorization expires.
 
@@ -67,3 +72,17 @@ See [Engineering practices](BEST_PRACTICES.md) for design guidance, examples fro
 
 `make dev` starts FastAPI and Vite. Use http://127.0.0.1:5173 for development. Run only one backend for a data directory. Set `O3LINK_HOME` to use an isolated directory. Run `make check` for Python lint, type checks and Svelte diagnostics. `make build` refreshes static assets.
 
+
+## WhatsApp
+
+[WhatsApp](http://127.0.0.1:8471/whatsapp) reads the local archive from an independently authenticated wacli (tested with 0.28). Keep its sync process running for new messages. Set `O3LINK_WACLI` to the executable if it is outside PATH. Mail works without these tools.
+
+The optional native o3chat helper reads WhatsApp Desktop contact names and cached media on macOS. Install it from the sibling checkout with `make -C ../../o3chat/desktop install`. Set `O3LINK_O3CHAT` if the app lives outside `~/Applications/o3chat.app`. Enable it in [Settings → WhatsApp](http://127.0.0.1:8471/settings#whatsapp). Allow o3chat in System Settings → Privacy & Security → Files & Folders. Python needs no Desktop access. If macOS blocks the first check, enable access there and retry in o3link. Install Poppler for first-page PDF previews.
+
+WhatsApp link cards use the optional o3chat Desktop helper’s `previews` operation. The reader uses only locally cached previews and falls back to clickable web links when unavailable.
+
+With optional `ffmpeg` and `ffprobe` on PATH, Shared media and the conversation can fold lower-resolution copies of uncaptioned JPEGs and short MP4s cached by wacli. Matching runs locally within a page of messages. Use **Show other versions** in Shared media to see both copies.
+
+Archived chats stay out of All chats and Unread. They remain accessible through Archived, search, stars and direct links. Archive and Unarchive ask for confirmation before changing WhatsApp. Opening chats leaves read status alone. Mark read sends WhatsApp read receipts through the selected or latest loaded incoming message, subject to WhatsApp privacy settings. This can notify senders. Mark unread sets a chat marker and does not undo receipts. Fetch requests missing attachments up to 50 MiB. The media panel covers loaded history. Search uses wacli's local index and displays matches within the current project.
+
+Titles, notes, stars and chat assignments live in the local workspace, scoped to the archive. Projects are shared with Mail. Existing projects start in Work. Use Settings to move them to Personal. A project can have an empty Gmail query.

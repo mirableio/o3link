@@ -868,6 +868,11 @@ button.shade:hover {
     font-size: 14px;
   }
 }
+@container mailpane (681px <= width <= 820px) {
+  #middle .filters {
+    padding-inline: 14px;
+  }
+}
 @container mailpane (max-width:680px) {
   #middle .filters {
     padding-inline: 10px;
@@ -894,7 +899,15 @@ article .originalLine {
     padding-block: 6px;
   }
 }
-@media (max-width: 1060px) {
+@media (980px < width <= 1060px) {
+  body {
+    --side: 198px;
+  }
+  .navigation {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 980px) {
   .topbar .brand {
     width: auto;
     padding: 0 16px 0 6px;
@@ -902,6 +915,8 @@ article .originalLine {
   .topbar .breadcrumbs {
     padding-left: 10px;
   }
+}
+@media (max-width: 1060px) {
   .topbar .searchTrigger kbd,
   .topbar .paletteTrigger {
     display: none;

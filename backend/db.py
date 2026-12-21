@@ -84,9 +84,28 @@ projects = Table(
     text("color"),
     text("icon"),
     text("gmail_query"),
+    text("category", "Work"),
     Col("position", Integer, default=0),
     Col("archived_at", Integer),
     *timestamps(),
+)
+wa_chats = Table(
+    "whatsapp_chats",
+    md,
+    Col("store", String, primary_key=True),
+    Col("jid", String, primary_key=True),
+    Col("slug", String, nullable=False, unique=True, index=True, server_default=""),
+    fk("project_id", "projects", True),
+    text("title"),
+    text("notes"),
+)
+wa_stars = Table(
+    "whatsapp_stars",
+    md,
+    Col("store", String, primary_key=True),
+    Col("jid", String, primary_key=True),
+    Col("mid", String, primary_key=True),
+    Col("created_at", Integer, default=now),
 )
 tracks = Table(
     "tracks",

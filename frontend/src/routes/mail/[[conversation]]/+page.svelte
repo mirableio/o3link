@@ -1,7 +1,10 @@
 <script lang="ts">
   import { MediaQuery } from 'svelte/reactivity'
   import SenderNames from '../../../lib/SenderNames.svelte'
-  import ProjectIcon from '../../../lib/ProjectIcon.svelte'
+  import { projectGroups } from '../../../lib/projectGroups'
+  import SidebarResize from '../../../lib/SidebarResize.svelte'
+  import ProjectRows from '../../../lib/ProjectRows.svelte'
+  import SourceSwitch from '../../../lib/SourceSwitch.svelte'
   import { projectIcon } from '../../../lib/projectIcons'
   import { page } from '$app/state'
   import { goto } from '$app/navigation'
@@ -158,7 +161,7 @@
   let previousRow = $derived(items[(removed ? anchor.index : current) - 1])
   let nextRow = $derived(items[removed ? anchor.index : current + 1])
 
-  const small = new MediaQuery('(max-width: 1060px)')
+  const small = new MediaQuery('(max-width: 980px)')
   let collapsed = $state(false),
     searching = $state(false)
   let unsorted = $derived({
@@ -795,8 +798,9 @@
     add('Workspace', 'Settings', () => goto('/settings'))
     add('Workspace', 'Refresh Gmail', () => api('sync', {}), undefined, !!status?.accounts.length, 'sync')
     add('Projects', 'All projects', () => nav({ project: '', track: '', task: '' }))
-    for (const p of [unsorted, ...(data?.projects ?? [])]) {
-      add('Projects', p.name, () => nav({ project: p.id, track: '', task: '' }))
+    for (const group of projectGroups([unsorted, ...(data?.projects ?? [])])) {
+      const label = group.name === 'Projects' ? group.name : group.name + ' projects'
+      for (const p of group.items) add(label, p.name, () => nav({ project: p.id, track: '', task: '' }))
     }
     const names = new Map(data?.projects.map((p) => [p.id, p.name]))
     const project = (id: string) => names.get(id) ?? 'Unsorted'
@@ -865,6 +869,7 @@
     <Menu />
   </button>
   <div class="brand flex"><img src="/globe.svg" alt="" /><span>o3link</span></div>
+  <SourceSwitch project={context.slug} />
   {#if data}
     <div class="breadcrumbs flex">
       <button
@@ -961,17 +966,18 @@
       ></button>{/if}
     {#if small.current ? drawer : !collapsed}
       <aside class="navigation" class:drawer>
-        <div class="cap">Projects</div>
-        {#each projects as p}
-          {@const count = data.sidebar[p.id || 'all']}
-          <div class="sideRow" class:active={(f.project || '') === p.id}>
-            <ProjectIcon project={p} choose={(icon) => changeIcon(p.id, icon)} />
-            <button onclick={() => nav({ project: p.id, track: '', task: '' })}>
-              <span class="cut">{p.name}</span>
-              <small class:zero={!count}>{count ?? 0}</small>
-            </button>
-          </div>
-        {/each}
+        <ProjectRows
+          reordered={refresh}
+          {projects}
+          current={f.project || ''}
+          counts={data.sidebar}
+          {changeIcon}
+          select={(id) => nav({ project: id, track: '', task: '' })}
+          created={async (p) => {
+            await refresh()
+            nav({ project: p.id, track: '', task: '' })
+          }}
+        />
         {#if f.project !== 'unsorted'}
           <div class="flex cap trackHeading">
             Tracks
@@ -1029,6 +1035,7 @@
             </small>{/each}
         </div>
       </aside>
+      {#if !small.current}<SidebarResize />{/if}
     {/if}
     <section id="middle">
       <div class="filters">
