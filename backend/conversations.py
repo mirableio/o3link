@@ -225,16 +225,24 @@ def count_tabs(tabs, row, view):
 def listing(c, params, limit=50, offset=0):
     workspace = common(c)
     t, a = d.threads.c, d.convos.c
-    sidebar = {
-        key or "unsorted": count
-        for key, count in c.execute(
-            select(a.project_id, func.count())
-            .select_from(d.threads)
-            .join(d.convos)
-            .where(t.in_inbox)
-            .group_by(a.project_id)
-        )
-    }
+    sidebar = Counter()
+    unread_projects = Counter()
+    unread_tracks = Counter()
+    unread = func.count(a.id.distinct()).filter(t.unread_count > 0, t.snoozed.is_not(True))
+    for pid, tid, count, pending in c.execute(
+        select(a.project_id, a.track_id, func.count(), unread)
+        .select_from(d.threads)
+        .join(d.convos)
+        .where(t.in_inbox)
+        .group_by(a.project_id, a.track_id)
+    ):
+        sidebar[pid or "unsorted"] += count
+        if pid and pending:
+            unread_projects[pid] += pending
+            if tid:
+                unread_tracks[tid] += pending
+    workspace["unread_projects"] = {key: {"total": n} for key, n in unread_projects.items()}
+    workspace["unread_tracks"] = unread_tracks
     sidebar["all"] = sum(sidebar.values())
     project, track, task, view, q = (
         params.get(x, "") for x in ("project", "track", "task", "view", "q")

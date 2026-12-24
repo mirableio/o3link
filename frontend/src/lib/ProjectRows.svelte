@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SidebarCount, { inboxHint } from './SidebarCount.svelte'
   import ProjectIcon from './ProjectIcon.svelte'
   import { projectGroups } from './projectGroups'
   import { GripVertical, Plus, X } from '@lucide/svelte'
@@ -9,6 +10,7 @@
     current,
     counts,
     unread,
+    mail = false,
     select,
     changeIcon,
     created,
@@ -17,7 +19,8 @@
     projects: Item[]
     current: string
     counts: Record<string, number>
-    unread?: Record<string, { total: number; muted: number }>
+    unread?: Record<string, { total: number; muted?: number }>
+    mail?: boolean
     select: (id: string) => void
     changeIcon: (id: string, icon: string) => void | Promise<void>
     reordered: () => Promise<void>
@@ -84,8 +87,9 @@
     {@const count = counts[id] ?? 0}
     {@const pending = unread?.[id]?.total ?? 0}
     {@const muted = unread?.[id]?.muted ?? 0}
-    {@const hint =
-      `${pending} unread ${pending === 1 ? 'chat' : 'chats'}` + (muted ? ` · ${muted} muted` : '')}
+    {@const hint = mail
+      ? inboxHint(pending)
+      : `${pending} unread ${pending === 1 ? 'chat' : 'chats'}` + (muted ? ` · ${muted} muted` : '')}
     <div
       class="sideRow"
       class:active={p.id === current}
@@ -128,16 +132,7 @@
       >
         <span class="cut">{p.name}</span>
         {#if sortable}<span class="grip"><GripVertical size={14} /></span>{/if}
-        <small
-          class:zero={!count}
-          class:unread={pending > 0}
-          class:mutedOnly={pending > 0 && pending === muted}
-        >
-          {count}
-          {#if pending}
-            <span role="tooltip">{hint}</span>
-          {/if}
-        </small>
+        <SidebarCount {count} hint={pending ? hint : ''} mutedOnly={pending > 0 && pending === muted} />
       </button>
     </div>
   {/each}
@@ -205,46 +200,6 @@
     box-shadow: 0 2px var(--green);
   }
 
-  .sideRow small.unread {
-    position: relative;
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    opacity: 1;
-  }
-  .unread::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #369379;
-  }
-  .unread.mutedOnly::before {
-    background: #929b9a;
-  }
-  .unread [role='tooltip'] {
-    visibility: hidden;
-    position: absolute;
-    z-index: 2;
-    top: calc(100% + 4px);
-    right: -6px;
-    width: max-content;
-    max-width: 166px;
-    background: #233430;
-    color: white;
-    border-radius: 7px;
-    padding: 6px 9px;
-    font-size: 12px;
-    font-weight: 500;
-    text-align: left;
-    pointer-events: none;
-  }
-  .unread:hover [role='tooltip'],
-  button:focus-visible .unread [role='tooltip'] {
-    visibility: visible;
-    transition: visibility 0s 180ms;
-  }
   .newProject {
     margin-top: 10px;
     padding-top: 6px;

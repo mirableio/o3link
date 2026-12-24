@@ -3,6 +3,7 @@
   import SenderNames from '../../../lib/SenderNames.svelte'
   import { projectGroups } from '../../../lib/projectGroups'
   import SidebarResize from '../../../lib/SidebarResize.svelte'
+  import SidebarCount, { inboxHint } from '../../../lib/SidebarCount.svelte'
   import ProjectRows from '../../../lib/ProjectRows.svelte'
   import SourceSwitch from '../../../lib/SourceSwitch.svelte'
   import { projectIcon } from '../../../lib/projectIcons'
@@ -971,6 +972,8 @@
           {projects}
           current={f.project || ''}
           counts={data.sidebar}
+          mail
+          unread={data.unread_projects}
           {changeIcon}
           select={(id) => nav({ project: id, track: '', task: '' })}
           created={async (p) => {
@@ -989,13 +992,19 @@
             <LayoutGrid />All tracks
           </button>
           {#each data.tracks.filter((t) => !f.project || t.project_id === f.project) as t}
+            {@const pending = f.project ? data.unread_tracks[t.id] : 0}
+            {@const hint = inboxHint(pending)}
             <div class="sideRow" class:active={f.track === t.id}>
               <button
                 class="trackLink"
-                title={projects.find((p) => p.id === t.project_id)?.name + ' · ' + t.name}
+                aria-label={pending ? t.name + ', ' + hint : undefined}
+                title={pending
+                  ? undefined
+                  : projects.find((p) => p.id === t.project_id)?.name + ' · ' + t.name}
                 onclick={() => nav({ track: f.track === t.id ? '' : t.id })}
               >
                 <span class="trackdot" style={tint(t)}></span><span class="cut">{t.name}</span>
+                {#if pending}<SidebarCount {hint} />{/if}
               </button>
               <button
                 class="editTrack"

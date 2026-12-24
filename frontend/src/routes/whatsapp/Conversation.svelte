@@ -478,7 +478,7 @@
   />
 {/snippet}
 <div class="waReader grow" bind:clientWidth={width}>
-  <div class="heading flex">
+  <div class="heading flex" class:unreadChat={!!chat.unread}>
     <button class="back" title="Back to chats" onclick={back}><ArrowLeft /></button>
     <div class="grow">
       {#if editing}
@@ -555,13 +555,12 @@
         {/if}
       {:else}
         <button
-          title={chat.unread ? 'Mark read through latest loaded incoming message' : 'Mark unread'}
+          aria-label={chat.unread ? 'Mark as read' : 'Mark as unread'}
+          title={chat.unread ? 'Mark as read through latest loaded incoming message' : 'Mark as unread'}
           disabled={action || !!(chat.unread && !incoming)}
           onclick={() => read(chat.unread ? incoming!.id : '')}
         >
-          {#if chat.unread}<CheckCheck />{:else}<Mail />{/if}<span class="optional">
-            {chat.unread ? 'Mark read' : 'Mark unread'}
-          </span>
+          {#if chat.unread}<CheckCheck />Mark as read{:else}<Mail />{/if}
         </button>
       {/if}
       <button title={chat.archived ? 'Unarchive chat' : 'Archive chat'} disabled={action} onclick={archive}>
@@ -1442,6 +1441,15 @@
       z-index: 3;
       width: min(310px, 90%);
       box-shadow: -6px 0 25px #0001;
+    }
+  }
+  @container (max-width:480px) {
+    .heading.unreadChat {
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .heading.unreadChat > .grow {
+      flex-basis: calc(100% - 50px);
     }
   }
   @container (max-width:440px) {

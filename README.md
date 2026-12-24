@@ -75,7 +75,7 @@ See [Engineering practices](BEST_PRACTICES.md) for design guidance, examples fro
 
 ## WhatsApp
 
-[WhatsApp](http://127.0.0.1:8471/whatsapp) reads the local archive from an independently authenticated wacli (tested with 0.28). Keep its sync process running for new messages. Set `O3LINK_WACLI` to the executable if it is outside PATH. Mail works without these tools.
+[WhatsApp](http://127.0.0.1:8471/whatsapp) reads the local archive from an independently authenticated wacli (tested with 0.28). Every `make start` checks for an existing sync, even when the web server is already running. If wacli is linked and idle, it starts `wacli sync --follow` in a separate tmux session with quiet presence and unlimited reconnects. Run `make start` again after a reboot. `make stop` stops only the web server. To stop the follower, find its `o3link-wacli-` session with `tmux ls`, attach with `tmux attach -t SESSION` and press Ctrl+C. Set `O3LINK_WACLI` to the executable if it is outside PATH. Mail works without these tools.
 
 The optional native o3chat helper reads WhatsApp Desktop contact names and cached media on macOS. Install it from the sibling checkout with `make -C ../../o3chat/desktop install`. Set `O3LINK_O3CHAT` if the app lives outside `~/Applications/o3chat.app`. Enable it in [Settings → WhatsApp](http://127.0.0.1:8471/settings#whatsapp). Allow o3chat in System Settings → Privacy & Security → Files & Folders. Python needs no Desktop access. If macOS blocks the first check, enable access there and retry in o3link. Install Poppler for first-page PDF previews.
 

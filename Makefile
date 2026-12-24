@@ -39,6 +39,7 @@ start:
 		echo "o3link started."; \
 	fi
 	@curl -fsS --max-time 2 "$(URL)/mail" >/dev/null || { echo 'o3link not ready. Check make attach.' >&2; exit 1; }
+	@uv run --locked python -m backend.start_sync || echo 'WhatsApp sync unavailable. Mail is still running.' >&2
 	@echo "Open $(URL)/mail"
 	@if [ "$$(uname)" = Darwin ]; then open "$(URL)/mail"; fi
 

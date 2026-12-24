@@ -154,6 +154,8 @@ export type Workspace = {
   items: Row[]
   outside: Row[]
   sidebar: Record<string, number>
+  unread_projects: Record<string, { total: number }>
+  unread_tracks: Record<string, number>
   tabs: Record<string, number>
   settings: {
     all_icon: string
